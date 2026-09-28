@@ -1,0 +1,6 @@
+{
+    "yaml.disableSchemaDetection": [],
+    "yaml.schemas": {
+        "https://raw.githubusercontent.com/ansible/ansible-lint/main/src/ansiblelint/schemas/ansible.json#/$defs/tasks": "file:///home/miko/scripts/env-setup/ansiblestuff/playbooks/tasks/nft_install.yml"
+    }
+}

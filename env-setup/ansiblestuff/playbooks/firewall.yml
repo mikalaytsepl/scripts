@@ -1,0 +1,10 @@
+---
+- name: Download and apply nftables firewall 
+  hosts: localhost
+  become: true 
+  connection: local
+  gather_facts: true 
+
+  tasks: 
+  - name: Install nftables firewall
+    ansible.builtin.import_tasks: tasks/nft_install.yml

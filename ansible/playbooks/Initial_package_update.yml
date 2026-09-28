@@ -1,0 +1,9 @@
+--- 
+- name: Perform initial update 
+  hosts: localhost 
+  connection: local
+  become: true 
+
+  tasks:
+    - name: Updating packages and installing from file
+      ansible.builtin.import_tasks: tasks/install_from_file.yml

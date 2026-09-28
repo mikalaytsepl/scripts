@@ -1,0 +1,31 @@
+---
+- name: install rofi 
+  ansible.builtin.apt: 
+    pkg:
+    - rofi
+    state: present
+
+# idempotent approach with check for already set shortcut
+- name: Set up rofi shortcut
+  ansible.builtin.shell: |
+    CURRENT=$(xfconf-query -c xfce4-keyboard-shortcuts -p "/commands/custom/<Super>W" 2>/dev/null || true)
+    if [ "$CURRENT" != "rofi -show drun" ]; then
+      xfconf-query -c xfce4-keyboard-shortcuts -p "/commands/custom/<Super>W" -n -t string -s "rofi -show drun"
+      echo "changed"
+    fi
+  register: rofi_shortcut_result
+  changed_when: "'changed' in rofi_shortcut_result.stdout"
+
+- name: install general DEFAULT repo stuff 
+  ansible.builtin.apt:
+    pkg:
+    - blueman
+    - git 
+    - htop
+    - speedtest-cli
+    - nmap
+    - lynis
+    - tmux
+    - xclip
+    state: present 
+    update_cache: true

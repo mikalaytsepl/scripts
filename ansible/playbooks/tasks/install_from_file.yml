@@ -1,0 +1,4 @@
+---
+- name: getting packages from file
+  debug: msg="{{ item }}"
+  loop: "{{ lookup('file', '../config_files/packagelist.txt').splitlines() }}"

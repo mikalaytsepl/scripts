@@ -1,0 +1,10 @@
+---
+- name: Set up desktop environment and experience the way i like it
+  hosts: localhost
+  become: true
+  connection: local
+  gather_facts: true 
+
+  tasks: 
+  - name: perform primary checks 
+    ansible.builtin.import_tasks: tasks/primary_checks.yml

@@ -1,0 +1,14 @@
+---
+- name: primary tools and packages installation playbook 
+  hosts: localhost 
+  become: true
+  connection: local
+  gather_facts: true 
+
+  tasks: 
+  - name: Running primary checks 
+    ansible.builtin.import_tasks: tasks/primary_checks.yml
+
+  - name: getting tools set up
+    ansible.builtin.import_tasks: tasks/tools_setup.yml
+    

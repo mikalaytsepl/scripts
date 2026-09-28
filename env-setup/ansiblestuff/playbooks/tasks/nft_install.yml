@@ -1,0 +1,34 @@
+---
+- name: install nftables
+  apt:
+    update_cache: yes 
+    pkg: 
+     - nftables
+    state: present
+    lock_timeout: 200 
+
+- name: backup current nftables config
+  ansible.builtin.copy: 
+    src: /etc/nftables.conf
+    dest: /etc/nftables.conf.bak
+
+- name: validate current nft config
+  ansible.builtin.command: sudo nft --check -f ./cfgs/ans-nft-fw.conf
+  register: nft_validation
+  changed_when: false
+
+- name: fail if validation is unsucessful 
+  ansible.builtin.fail: 
+    msg: "FATAL: firewall config didn't pass validation"
+  when: nft_validation.rc != 0 
+
+- name: setting up firewall config 
+  ansible.builtin.copy: 
+    src: ./cfgs/ans-nft-fw.conf
+    dest: /etc/nftables.conf
+
+- name: starting up nftables service and enabling on boot 
+  ansible.builtin.service: 
+    name: nftables.service
+    state: started
+    enabled: true

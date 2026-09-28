@@ -1,0 +1,16 @@
+---
+- name: check if network is accessible 
+  ansible.builtin.command: ping -q -c 5 -w 20 8.8.8.8
+  register: ping_success 
+  ignore_errors: true
+  changed_when: false
+
+- name: fail if ping check failed
+  ansible.builtin.fail:
+    msg: "FATAL: network is inaccessible."
+  when: ping_success.rc != 0
+  changed_when: false
+
+- name: update packages 
+  ansible.builtin.apt: 
+    update_cache: yes
