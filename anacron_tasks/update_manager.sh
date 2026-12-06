@@ -1,7 +1,7 @@
 #!/bin/bash
 set -u
 
-LOGFILE="/var/log/anacron_logs/anacron_apt.log"
+LOGFILE="/var/log/anacron_tasks/anacron_daily.log"
 
 apt-get update -qq >> "$LOGFILE" 2>&1
 
@@ -13,7 +13,7 @@ if echo "$UPGRADES" | grep -q '^0 upgraded'; then
 else
     echo "$(date -I): Updates available ($UPGRADES). Installing..." >> "$LOGFILE"
     
-    DEBIAN_FRONTEND=noninteractive apt-get upgrade -y >> "$LOGFILE" 2>&1
+    DEBIAN_FRONTEND=noninteractive apt-get upgrade -y # >> "$LOGFILE" 2>&1 will see how that looks like in logs cause for now it's spamming a bit too much
     if [ $? -eq 0 ]; then
         echo "$(date -I): Package update has been finished successfully." >> "$LOGFILE"
         exit 0
